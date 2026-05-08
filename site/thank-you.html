@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're In — The GC Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0f14; --amber: #f59e0b; --amber-dim: rgba(245,158,11,0.1);
+      --amber-border: rgba(245,158,11,0.3); --white: #f8fafc; --muted: #8b95a8;
+      --success: #22c55e; --border: rgba(255,255,255,0.07); --bg-card: #14181f;
+    }
+    body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; -webkit-font-smoothing: antialiased; }
+    .check { font-size: 4rem; margin-bottom: 1.5rem; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1rem; }
+    h1 em { font-style: normal; color: var(--amber); }
+    .sub { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .sub strong { color: var(--white); }
+    .vault-link {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--amber); color: #000; font-weight: 800; font-size: 1.05rem;
+      padding: 1rem 2rem; border-radius: 12px; text-decoration: none;
+      box-shadow: 0 0 40px rgba(245,158,11,0.3); transition: all 150ms;
+      margin-bottom: 1rem;
+    }
+    .vault-link:hover { background: #fbbf24; transform: translateY(-2px); }
+    .note { font-size: 0.8rem; color: var(--muted); margin-bottom: 3rem; }
+    .steps { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; max-width: 520px; width: 100%; text-align: left; margin: 0 auto; }
+    .steps-title { font-weight: 700; margin-bottom: 1.25rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber); }
+    .step { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { background: var(--amber-dim); border: 1px solid var(--amber-border); color: var(--amber); font-weight: 800; font-size: 0.75rem; width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; }
+    .step-text { font-size: 0.9rem; color: var(--white); line-height: 1.5; }
+    .step-text span { color: var(--muted); font-size: 0.82rem; display: block; margin-top: 0.15rem; }
+    .frank-bonus { background: var(--amber-dim); border: 1px solid var(--amber-border); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 2rem auto; max-width: 520px; width: 100%; text-align: left; }
+    .frank-title { color: var(--amber); font-weight: 700; margin-bottom: 0.4rem; font-size: 0.9rem; }
+    .frank-text { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+    .frank-text a { color: var(--amber); }
+    footer { margin-top: 3rem; font-size: 0.78rem; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <div class="check">✅</div>
+  <h1>You're in.<br/>Welcome to <em>The GC Vault.</em></h1>
+  <p class="sub">
+    Your download folder is ready. <strong>Click below to access everything</strong> — contracts, checklists, scripts, tracker, estimating framework, and all 7 files.
+  </p>
+
+  <a href="https://drive.google.com/drive/folders/19RxbmUBzt6RL0aK1swZJjlrRJHA1Rg4Z" class="vault-link" target="_blank">
+    📂 Open The GC Vault →
+  </a>
+  <p class="note">Opens in Google Drive. Save it to your own Drive so you always have access.</p>
+
+  <div class="steps">
+    <div class="steps-title">Start here — in this order</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        Read the <strong>Welcome Guide (README)</strong> first.
+        <span>It tells you where to start and how to get results on your next job.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        Open the <strong>20 Mistakes Guide</strong> tonight.
+        <span>See which ones you're already making. Most contractors recognize 5–8 immediately.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        Customize the <strong>Scope of Work template</strong> for your business.
+        <span>Add your license number, company name, and standard exclusions. 30 minutes. Use it on your next bid.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">
+        Import the <strong>Job Cost Tracker</strong> into Google Sheets.
+        <span>Open the tracker CSV, upload to Sheets, and set up your next active job. Know your real margin in real time.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="frank-bonus">
+    <div class="frank-title">🎁 Your FRANK AI Bonus — 3 Free Estimates</div>
+    <p class="frank-text">
+      Visit <a href="https://ida-webhook-production.up.railway.app/portal" target="_blank">the FRANK portal</a> and describe your next project.
+      FRANK generates a line-item estimate using real pricing data.
+      Use code <strong>GCVAULT3</strong> to unlock your 3 free estimates.
+    </p>
+  </div>
+
+  <footer>
+    Questions? Email <a href="mailto:info@mattbeth.com" style="color: #6b7280;">info@mattbeth.com</a><br/>
+    The GC Vault · BuildSmart Academy · © 2026 Matthias Williams
+  </footer>
+</body>
+</html>

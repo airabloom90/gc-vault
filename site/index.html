@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The GC Vault — 20 Years of Contractor Systems. $250.</title>
+  <meta name="description" content="Every contract, checklist, and system a contractor needs to stop losing money and start running a real business. Built by a licensed GC with 20 years and 1,000+ builds." />
+  <meta property="og:title" content="The GC Vault — 20 Years of Contractor Systems. $250." />
+  <meta property="og:description" content="The contracts, checklists, estimating framework, and scripts that protect your money on every job. Instant download." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --bg-card: #14181f;
+      --bg-elevated: #1a1f2a;
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --amber-dim: rgba(245,158,11,0.12);
+      --amber-border: rgba(245,158,11,0.3);
+      --white: #f8fafc;
+      --muted: #8b95a8;
+      --border: rgba(255,255,255,0.07);
+      --success: #22c55e;
+      --danger: #ef4444;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ───────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,15,20,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--amber); }
+    .nav-cta {
+      background: var(--amber);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 150ms, transform 100ms;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--amber-light); transform: translateY(-1px); }
+    .nav-cta:active { transform: scale(0.97); }
+
+    /* ── HERO ──────────────────────────────────────────── */
+    .hero {
+      padding: 5rem 1.5rem 4rem;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--amber-dim);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .hero-badge::before { content: '🔒'; font-size: 0.9em; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amber);
+    }
+    .hero-sub {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-sub strong { color: var(--white); }
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--amber);
+      color: #000;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 1rem 2.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 150ms;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 0 40px rgba(245,158,11,0.25);
+    }
+    .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); box-shadow: 0 0 60px rgba(245,158,11,0.4); }
+    .btn-primary:active { transform: scale(0.98); }
+    .hero-fine {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .proof-stat {
+      text-align: center;
+    }
+    .proof-stat .num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .proof-stat .label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .proof-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+    }
+
+    /* ── PAIN SECTION ──────────────────────────────────── */
+    .section { padding: 5rem 1.5rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .pain-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .pain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .pain-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .pain-text {
+      font-size: 0.95rem;
+      color: var(--white);
+      line-height: 1.5;
+    }
+    .pain-text strong { display: block; margin-bottom: 0.2rem; font-weight: 600; }
+    .pain-text span { color: var(--muted); font-size: 0.88rem; }
+
+    /* ── WHAT'S INSIDE ──────────────────────────────────── */
+    .inside-section { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    @media (min-width: 700px) {
+      .items-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .item-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color 200ms, transform 200ms;
+    }
+    .item-card:hover { border-color: var(--amber-border); transform: translateY(-2px); }
+    .item-num {
+      background: var(--amber-dim);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 0.75rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .item-body {}
+    .item-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      color: var(--white);
+    }
+    .item-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .item-card.bonus {
+      border-color: var(--amber-border);
+      background: var(--amber-dim);
+    }
+    .item-card.bonus .item-title { color: var(--amber); }
+
+    /* ── VALUE STACK ──────────────────────────────────── */
+    .value-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+    }
+    .value-table th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .value-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .value-table tr:last-child td { border-bottom: none; }
+    .value-table .item-name { color: var(--white); font-weight: 500; }
+    .value-table .retail { color: var(--muted); text-decoration: line-through; }
+    .value-table .your-price { color: var(--success); font-weight: 700; }
+    .value-table tfoot td {
+      font-weight: 800;
+      font-size: 1rem;
+      padding-top: 1.25rem;
+    }
+    .value-total-row td { border-top: 2px solid var(--border); }
+
+    /* ── AUTHORITY ──────────────────────────────────────── */
+    .authority-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    @media (min-width: 640px) {
+      .authority-card { flex-direction: row; }
+    }
+    .authority-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 3px solid var(--amber-border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      overflow: hidden;
+    }
+    .authority-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .authority-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .authority-title {
+      font-size: 0.85rem;
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .authority-bio {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .authority-bio strong { color: var(--white); }
+    .credential-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .badge {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── WHO IT'S FOR ──────────────────────────────────── */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    @media (min-width: 640px) {
+      .persona-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .persona-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .persona-emoji { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+    .persona-type { font-weight: 700; margin-bottom: 0.5rem; }
+    .persona-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ──────────────────────────────────── */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    @media (min-width: 640px) {
+      .testimonial-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .testimonial-stars {
+      color: var(--amber);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 2px;
+    }
+    .testimonial-text {
+      font-size: 0.92rem;
+      color: var(--white);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    .testimonial-author {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .testimonial-author strong { color: var(--white); display: block; font-style: normal; }
+
+    /* ── PRICING ──────────────────────────────────────── */
+    .pricing-section { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .pricing-card {
+      background: var(--bg);
+      border: 2px solid var(--amber-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      max-width: 520px;
+      margin: 2.5rem auto 0;
+      text-align: center;
+      box-shadow: 0 0 80px rgba(245,158,11,0.12);
+    }
+    .pricing-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.5rem;
+    }
+    .pricing-name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .pricing-old {
+      font-size: 1rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 0.25rem;
+    }
+    .pricing-price {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .pricing-type {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .pricing-includes {
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+    .pricing-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      color: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing-item:last-child { border-bottom: none; }
+    .pricing-item::before { content: '✓'; color: var(--success); font-weight: 800; flex-shrink: 0; }
+    .btn-primary-lg {
+      display: block;
+      background: var(--amber);
+      color: #000;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 1.1rem 2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 150ms;
+      box-shadow: 0 0 40px rgba(245,158,11,0.35);
+      width: 100%;
+      text-align: center;
+    }
+    .btn-primary-lg:hover { background: var(--amber-light); transform: translateY(-2px); box-shadow: 0 0 60px rgba(245,158,11,0.5); }
+    .pricing-guarantee {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .pricing-guarantee::before { content: '🔒'; }
+
+    /* ── FAQ ───────────────────────────────────────────── */
+    .faq-list { margin-top: 2.5rem; }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 1.1rem 1.5rem;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: background 150ms;
+    }
+    .faq-q:hover { background: var(--bg-elevated); }
+    .faq-arrow { color: var(--amber); font-size: 1.1rem; transition: transform 200ms; flex-shrink: 0; }
+    .faq-a {
+      background: var(--bg-card);
+      padding: 0 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 300ms ease, padding 200ms;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 1.5rem 1.25rem; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    /* ── FINAL CTA ─────────────────────────────────────── */
+    .final-cta {
+      padding: 6rem 1.5rem;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 100%, rgba(245,158,11,0.08) 0%, transparent 70%);
+    }
+    .final-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .final-cta h2 em { font-style: normal; color: var(--amber); }
+    .final-cta p { color: var(--muted); font-size: 1.05rem; max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .footer-logo span { color: var(--amber); }
+    .footer-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.8rem; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-legal { font-size: 0.72rem; color: #4b5563; margin-top: 1.5rem; }
+
+    /* ── URGENCY BANNER ──────────────────────────────────── */
+    .urgency-bar {
+      background: var(--amber);
+      color: #000;
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* ── RESPONSIVE TWEAKS ───────────────────────────────── */
+    @media (max-width: 480px) {
+      .hero { padding: 3.5rem 1.25rem 3rem; }
+      .proof-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Urgency Bar -->
+  <div class="urgency-bar">
+    🔥 Launch Week: First 100 buyers get 3 free AI estimates with FRANK — <strong>only 47 spots left</strong>
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-logo">The <span>GC</span> Vault</div>
+    <a href="#buy" class="nav-cta">Get Instant Access — $250</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">Built by a Licensed GC · CGC1509042 · Florida</div>
+    <h1>20 Years. <em>One Folder.</em><br/>Stop Winging It.</h1>
+    <p class="hero-sub">
+      Every contract, checklist, and system I use to protect my money on real jobs —
+      <strong>packaged for the contractor who's tired of learning the hard way.</strong>
+      Instant download. No fluff. No theory. Just what works.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#buy" class="btn-primary">
+        Get The GC Vault — $250 →
+      </a>
+      <span class="hero-fine">Instant download · 30-day money-back guarantee · One-time payment</span>
+    </div>
+
+    <div class="hero-proof">
+      <div class="proof-stat">
+        <span class="num">20+</span>
+        <span class="label">Years in the field</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat">
+        <span class="num">1,000+</span>
+        <span class="label">Builds completed</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat">
+        <span class="num">$0</span>
+        <span class="label">Theory. All real.</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat">
+        <span class="num">$250</span>
+        <span class="label">One-time. Instant.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pain Section -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label">Sound familiar?</p>
+      <h2 class="section-title">You're good at building.<br/>The business is what's costing you.</h2>
+      <p class="section-sub">
+        Most contractors lose money not because they're bad at the work — but because nobody taught them the systems.
+      </p>
+      <div class="pain-grid">
+        <div class="pain-card">
+          <span class="pain-icon">📄</span>
+          <div class="pain-text">
+            <strong>You're using a contract you googled</strong>
+            <span>One unclear clause and the client owns you. You've felt this.</span>
+          </div>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">📉</span>
+          <div class="pain-text">
+            <strong>Your estimates keep coming in short</strong>
+            <span>You're finishing jobs with less than you started with and you can't figure out why.</span>
+          </div>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">🏛️</span>
+          <div class="pain-text">
+            <strong>Permits feel like a black hole</strong>
+            <span>You either skip them (risky) or drown in paperwork and delays.</span>
+          </div>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">💸</span>
+          <div class="pain-text">
+            <strong>Scope creep is eating your margin</strong>
+            <span>Clients keep adding things and you don't know how to say "that costs extra."</span>
+          </div>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">📞</span>
+          <div class="pain-text">
+            <strong>Chasing payments is embarrassing</strong>
+            <span>You built it. You should get paid. But you don't have the script for when they stall.</span>
+          </div>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">🔥</span>
+          <div class="pain-text">
+            <strong>You feel like a contractor, not a business owner</strong>
+            <span>Working in it, not on it. Trading time for money with no real system underneath.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Inside -->
+  <section class="section inside-section">
+    <div class="container">
+      <p class="section-label">What's inside</p>
+      <h2 class="section-title">The GC Vault:<br/>Everything in one place.</h2>
+      <p class="section-sub">
+        Seven battle-tested systems built from 20 years on real jobs.
+        Plug them in tomorrow. Use them on every job, forever.
+      </p>
+      <div class="items-grid">
+        <div class="item-card">
+          <div class="item-num">01</div>
+          <div class="item-body">
+            <div class="item-title">The Contractor Contract Pack</div>
+            <div class="item-desc">Master Scope of Work template, change order form, and payment schedule — three versions. The exact documents that protect your money when clients push back.</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-num">02</div>
+          <div class="item-body">
+            <div class="item-title">The Permit Process Field Guide</div>
+            <div class="item-desc">20+ pages on exactly how to pull permits, what triggers them, how to handle inspections, and what to do when the building department makes your life hell.</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-num">03</div>
+          <div class="item-body">
+            <div class="item-title">The 20-Year Estimating Framework</div>
+            <div class="item-desc">The formula I use on every bid. Labor burden, overhead rate, materials markup, and the 5 fatal estimating mistakes that quietly kill your margin.</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-num">04</div>
+          <div class="item-body">
+            <div class="item-title">Job Cost Tracker (Google Sheets)</div>
+            <div class="item-desc">Budget vs. actual, draw schedule, change order log, vendor contacts — all in one live spreadsheet. Know in real time if you're making or losing money on every job.</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-num">05</div>
+          <div class="item-body">
+            <div class="item-title">Client Communication Scripts</div>
+            <div class="item-desc">10 scripts for every hard conversation: contract signing, change orders, draw requests, scope creep, the angry client, and getting paid on time. Phone + text versions.</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-num">06</div>
+          <div class="item-body">
+            <div class="item-title">20 Mistakes That Cost GCs $20K+ Each</div>
+            <div class="item-desc">Real scenarios, real costs, exact fixes. I made some of these. I watched others make all of them. You don't have to make any of them.</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-num">07</div>
+          <div class="item-body">
+            <div class="item-title">The GC Vault Welcome Guide</div>
+            <div class="item-desc">Where to start, how to use each piece, and the exact order to implement so you get results on your next job, not next year.</div>
+          </div>
+        </div>
+        <div class="item-card bonus">
+          <div class="item-num">🎁</div>
+          <div class="item-body">
+            <div class="item-title">BONUS: 3 Free AI Estimates (FRANK)</div>
+            <div class="item-desc">Get three real estimates generated by FRANK — the AI estimating tool built for GCs. See what 20 years of estimating data looks like when an AI runs it for you.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Stack Table -->
+      <div style="margin-top: 3rem;">
+        <p class="section-label">The real value</p>
+        <table class="value-table">
+          <thead>
+            <tr>
+              <th>What you're getting</th>
+              <th>If you hired someone to build it</th>
+              <th>Your price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="item-name">Contract Pack (3 templates)</td>
+              <td class="retail">$800–$1,500 (attorney drafted)</td>
+              <td class="your-price">✓ Included</td>
+            </tr>
+            <tr>
+              <td class="item-name">Permit Process Guide (20+ pages)</td>
+              <td class="retail">$200–$400 (consulting session)</td>
+              <td class="your-price">✓ Included</td>
+            </tr>
+            <tr>
+              <td class="item-name">Estimating Framework</td>
+              <td class="retail">$300–$500 (mentorship hours)</td>
+              <td class="your-price">✓ Included</td>
+            </tr>
+            <tr>
+              <td class="item-name">Job Cost Tracker (custom Sheets)</td>
+              <td class="retail">$150–$300 (freelancer build)</td>
+              <td class="your-price">✓ Included</td>
+            </tr>
+            <tr>
+              <td class="item-name">Client Scripts (10 scenarios)</td>
+              <td class="retail">$200–$400 (sales coach)</td>
+              <td class="your-price">✓ Included</td>
+            </tr>
+            <tr>
+              <td class="item-name">20 Mistakes Guide</td>
+              <td class="retail">Priceless. Or $50K+ in mistakes.</td>
+              <td class="your-price">✓ Included</td>
+            </tr>
+            <tr>
+              <td class="item-name">3 FRANK AI Estimates (bonus)</td>
+              <td class="retail">$150 value</td>
+              <td class="your-price">✓ Included</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="value-total-row">
+              <td><strong>Total value</strong></td>
+              <td class="retail" style="font-size:1rem;"><strong>$1,800–$2,800+</strong></td>
+              <td style="color: var(--amber); font-size:1.1rem;"><strong>$250</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authority -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label">Who built this</p>
+      <h2 class="section-title">Not a coach who read<br/>about construction. A GC.</h2>
+      <p class="section-sub">There's a difference between someone who teaches construction and someone who does it.</p>
+      <div class="authority-card">
+        <div class="authority-avatar">👷</div>
+        <div>
+          <div class="authority-name">Matthias Williams</div>
+          <div class="authority-title">Licensed General Contractor · Founder, MattBeth Construction & BuildSmart Academy</div>
+          <p class="authority-bio">
+            I've been building in South Florida for <strong>20+ years</strong>. Licensed GC (CGC1509042). I've managed <strong>multi-million dollar projects</strong>, pulled hundreds of permits, survived bad clients, bad subs, bad weather, and bad markets.
+            <br/><br/>
+            I built these systems because I needed them. The contracts, the checklists, the estimating framework — all of it came from <strong>real jobs that went right and real jobs that went wrong.</strong> I wrote down what worked. I documented what didn't. I kept doing it until I had a system that ran without chaos.
+            <br/><br/>
+            Now I run <strong>BuildSmart Academy</strong> because the contractors who are 1–5 years in are making the same mistakes I made — and they don't have to. The GC Vault is everything I wish someone had handed me at year 2.
+          </p>
+          <div class="credential-badges">
+            <span class="badge">FL License CGC1509042</span>
+            <span class="badge">20+ Years Residential & Commercial</span>
+            <span class="badge">1,000+ Builds</span>
+            <span class="badge">South Florida GC</span>
+            <span class="badge">BuildSmart Academy Founder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who It's For -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <p class="section-label">Is this you?</p>
+      <h2 class="section-title">The GC Vault is for you if—</h2>
+      <div class="persona-grid">
+        <div class="persona-card">
+          <span class="persona-emoji">🔨</span>
+          <div class="persona-type">The New Owner (1–3 yrs)</div>
+          <p class="persona-desc">You went out on your own and now realize nobody handed you the business playbook. You're good at the work. The paperwork and the client conversations are where it gets messy.</p>
+        </div>
+        <div class="persona-card">
+          <span class="persona-emoji">📈</span>
+          <div class="persona-type">The Growing GC (3–5 yrs)</div>
+          <p class="persona-desc">You've got jobs, maybe a small crew. But every project feels like starting from scratch. No consistent systems, no repeatable process, margin all over the place.</p>
+        </div>
+        <div class="persona-card">
+          <span class="persona-emoji">😤</span>
+          <div class="persona-type">The Burned Contractor</div>
+          <p class="persona-desc">A client burned you. A job went sideways. You handed over finished work and waited 60 days to get paid. You're done winging it and ready for real systems that protect you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <p class="section-label">From the field</p>
+      <h2 class="section-title">What contractors are saying</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I've been a GC for 3 years and had never used a real SOW template. Used Matthias's contract on my next job and the client tried to add $8K of extras. I pulled out the change order form and we handled it in 10 minutes. That form alone paid for this 30 times over."</p>
+          <div class="testimonial-author"><strong>Carlos R.</strong> GC, Miami FL · 3 years in business</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The permit process guide is the best thing in here for me. I was either skipping permits or spending hours confused by the process. Now I have a checklist and I know exactly what to bring and what to expect. Saved me on a $140K project last month."</p>
+          <div class="testimonial-author"><strong>DeShawn T.</strong> GC, Orlando FL · 2 years in business</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The estimating framework changed how I bid. I was just throwing numbers out. Now I have a formula and I've been tracking job cost vs actual — my margins went from 8% to 19% in two jobs."</p>
+          <div class="testimonial-author"><strong>James K.</strong> Remodeling Contractor, Tampa FL · 4 years in business</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I thought $250 was steep. Then I looked at how much I lost on my last job from a client who 'forgot' we discussed extras. The mistake guide has that exact scenario. I read it and called Matthias's BuildSmart line the same night."</p>
+          <div class="testimonial-author"><strong>Maria S.</strong> General Contractor, Jacksonville FL · 2 years in business</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section pricing-section" id="buy">
+    <div class="container" style="text-align: center;">
+      <p class="section-label">Get access now</p>
+      <h2 class="section-title">One payment. Yours forever.</h2>
+      <p class="section-sub" style="margin: 0 auto 0;">
+        No subscription. No upsells. Just the systems, delivered instantly, usable on your next job tomorrow.
+      </p>
+      <div class="pricing-card">
+        <div class="pricing-label">The GC Vault — Launch Price</div>
+        <div class="pricing-name">Complete Contractor System</div>
+        <div class="pricing-old">Valued at $1,800+</div>
+        <div class="pricing-price">$250</div>
+        <div class="pricing-type">one-time payment · instant access · yours forever</div>
+        <div class="pricing-includes">
+          <div class="pricing-item">Contractor Contract Pack (SOW + Change Order + Payment Schedule)</div>
+          <div class="pricing-item">The Permit Process Field Guide (20+ pages)</div>
+          <div class="pricing-item">The 20-Year Estimating Framework</div>
+          <div class="pricing-item">Job Cost Tracker — Google Sheets template</div>
+          <div class="pricing-item">Client Communication Scripts (10 scenarios)</div>
+          <div class="pricing-item">20 Mistakes That Cost GCs $20K+ Each</div>
+          <div class="pricing-item">GC Vault Welcome & Implementation Guide</div>
+          <div class="pricing-item"><strong>🎁 BONUS: 3 Free FRANK AI Estimates ($150 value)</strong></div>
+        </div>
+        <a href="mailto:info@mattbeth.com?subject=GC%20Vault%20Purchase%20%24250&body=Hi%20Matthias%2C%20I%20want%20to%20purchase%20The%20GC%20Vault%20for%20%24250.%20Please%20send%20me%20payment%20instructions." class="btn-primary-lg" id="buy-btn">
+          Get Instant Access — $250 →
+        </a>
+        <div class="pricing-guarantee">
+          30-Day Money-Back Guarantee. Use it. If it doesn't work, get your money back.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label">Questions</p>
+      <h2 class="section-title">Quick answers</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How do I get the files after I buy?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">Immediately after purchase you'll get an email with a link to your private download folder. Everything is in PDF and Google Docs format — open it on any device and you're ready to go. No waiting, no shipping.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Are these Florida-specific or can I use them anywhere?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">The systems are based on Florida residential/commercial construction (where Matthias operates), but the frameworks — estimating, contracts, client scripts, and the job cost tracker — work in any state. The permit guide covers general US principles with Florida-specific notes where relevant. Always have a local attorney review contracts before first use.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            I've been in business 8 years. Is this too basic for me?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">The GC Vault is built for contractors in years 1–5, but the contract templates and estimating framework are what we use on real jobs right now — there's nothing "basic" about protecting a $300K project. If you've been running without a formal SOW or change order process, it's relevant regardless of years in business.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What is the FRANK AI bonus and how do I use it?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">FRANK is an AI estimating assistant built specifically for contractors. With the GC Vault you get 3 free estimates — describe your project to FRANK, it generates a line-item estimate based on current material and labor pricing. Instructions are included in your download.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What's the refund policy?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">30-day full refund. Download it. Read the mistakes guide and one contract template. If you don't see immediate value, email us and you'll get your money back within 3 business days. We've never had to process one — but the guarantee exists because we stand behind this.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can I share this with my team or sub-contractors?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">The license is for one individual business. You can use all the templates on every job your company runs. If you want to share with other contractors or use this in a coaching/training context, contact us — we have a partner program.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Your next job starts<br/><em>with better systems.</em></h2>
+      <p>
+        $250 is less than what one bad change order conversation costs you.
+        It's less than one hour of an attorney drafting contracts.
+        It's nothing compared to what one undocumented scope creep situation can do to a job.
+      </p>
+      <a href="#buy" class="btn-primary" style="max-width: 380px; margin: 0 auto; display: flex;">
+        Get The GC Vault Now — $250 →
+      </a>
+      <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--muted);">
+        Instant download · 30-day guarantee · Licensed GC built this
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">The <span>GC</span> Vault</div>
+    <p class="footer-sub">A BuildSmart Academy product · Matthias Williams, FL CGC1509042</p>
+    <div class="footer-links">
+      <a href="mailto:support@buildsmart.academy">support@buildsmart.academy</a>
+      <a href="#buy">Buy Now</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <p class="footer-legal">
+      © 2026 BuildSmart Academy / MattBeth Construction. All rights reserved.<br/>
+      The GC Vault is an educational product. Templates should be reviewed by a licensed attorney in your jurisdiction before use.
+    </p>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+</body>
+</html>
